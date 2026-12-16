@@ -42,7 +42,10 @@ def F(n,C):
 p=E("MAKEFUN_INPUT_DIR","/input");f=os.listdir(p)[0]
 o=[]
 for x in map(int,open(p+"/"+f).read().split()[1:]):
- C={};F(x,C);r=1
+ C={}
+ for t in(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97):
+  while x%t<1:C[t]=C.get(t,0)+1;x//=t
+ F(x,C);r=1
  for k,e in C.items():r*=(k**(e+1)-1)//(k-1)
  o+=str(r),
 open(E("MAKEFUN_OUTPUT_DIR","/output")+"/"+f[:-3]+".out","w").write("\n".join(o))
